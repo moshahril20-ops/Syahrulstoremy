@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>SYAHRUL STORE | Robux</title>
+<style>
+:root{--bg:#090b14;--panel:#15192b;--purple:#8b65ff;--text:#fff;--muted:#b8bdd0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:20px 16px;text-align:center;background:#11152a;border-bottom:2px solid var(--purple)}
+.logo{font-size:clamp(24px,5vw,34px);font-weight:900;letter-spacing:1px;color:#ad96ff}
+header p{color:var(--muted);margin-top:7px;font-size:14px}
+.hero{padding:48px 18px 38px;text-align:center;background:radial-gradient(ellipse at top,#302064 0%,#14132c 45%,#090b14 100%)}
+.hero h1{font-size:clamp(26px,6vw,42px);line-height:1.15;margin-bottom:14px}
+.hero h1 span{color:#ad96ff}
+.hero p{color:var(--muted);line-height:1.7}
+.tag{display:inline-block;margin-top:20px;padding:8px 14px;border:1px solid #7155cc;border-radius:30px;color:#c9baff;font-size:13px}
+main{max-width:900px;margin:auto;padding:28px 16px}
+h2{text-align:center;margin-bottom:22px;font-size:23px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:linear-gradient(160deg,#191e35,#111424);border:1px solid #2b3150;border-radius:15px;padding:20px 12px;text-align:center}
+.coin{font-size:25px;margin-bottom:10px}
+.amount{font-weight:800;color:#ad96ff;font-size:23px}
+.card p{color:var(--muted);font-size:13px;margin:7px 0}
+.price{font-size:21px;font-weight:bold;margin:13px 0}
+button{width:100%;padding:12px 8px;border:0;border-radius:9px;background:var(--purple);color:white;font-weight:bold;font-size:14px;cursor:pointer}
+button:hover{background:#a087ff}
+.info{margin-top:30px;background:var(--panel);border:1px solid #2b3150;border-radius:15px;padding:24px;line-height:1.8}
+.info h2{color:#ad96ff;margin-bottom:12px}
+.info p{text-align:center;color:var(--muted)}
+.notice{font-size:12px;color:#858ba4;text-align:center;margin-top:18px;line-height:1.6}
+footer{text-align:center;padding:26px 16px;color:#858ba4;font-size:13px;border-top:1px solid #1b2035}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SYAHRUL STORE</div>
+  <p>ROBux murah • Order mudah • Malaysia 🇲🇾</p>
+</header>
+<section class="hero">
+  <h1>LEVEL UP YOUR GAME<br><span>WITH ROBUX!</span></h1>
+  <p>Selamat datang ke SYAHRUL STORE.<br>Pilih pakej Robux dan tekan order untuk WhatsApp.</p>
+  <div class="tag">✨ Senarai harga tersedia di bawah ✨</div>
+</section>
+<main>
+  <h2>🛒 SENARAI HARGA ROBUX</h2>
+  <div class="grid" id="products"></div>
+  <section class="info">
+    <h2>📌 CARA ORDER</h2>
+    <p>1. Pilih pakej Robux yang anda mahu.</p>
+    <p>2. Tekan butang Order WhatsApp.</p>
+    <p>3. Sahkan pesanan dan kaedah penghantaran dengan seller.</p>
+    <p>4. Semak status pesanan bersama seller.</p>
+  </section>
+  <p class="notice">Pastikan butiran pesanan dan kaedah pembayaran disahkan dengan seller sebelum membuat bayaran.</p>
+</main>
+<footer>© 2026 SYAHRUL STORE · All Rights Reserved</footer>
+<script>
+const products=[[100,5],[200,9],[300,13],[400,17],[500,21],[600,25],[700,29],[800,33],[900,37],[1000,42],[1500,63],[2000,85],[5000,205]];
+// Tukar nombor di bawah kepada nombor WhatsApp anda (format Malaysia: 60xxxxxxxxx)
+const whatsapp="601167877639";
+const grid=document.getElementById("products");
+products.forEach(([amount,price])=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`<div class="coin">🟡</div><div class="amount">${amount.toLocaleString()} Robux</div><p>Robux Package</p><div class="price">RM ${price.toFixed(2)}</div><button type="button">ORDER WHATSAPP</button>`;
+  card.querySelector("button").addEventListener("click",()=>{
+    const msg=`Hi SYAHRUL STORE! Saya nak tanya/order pakej ${amount.toLocaleString()} Robux (RM ${price.toFixed(2)}).`;
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+  });
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
